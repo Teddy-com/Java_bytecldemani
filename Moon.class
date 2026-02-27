@@ -1,0 +1,1991 @@
+public final enum me/moon/Moon extends java/lang/Enum {
+     <ClassVersion=52>
+     <SourceFile=Moon.java>
+     <Sig=Ljava/lang/Enum<Lme/moon/Moon;>;>
+     public static final me.moon.Moon INSTANCE;
+     private java.io.File dir;
+     public me.moon.event.manager.EventManager eventBus;
+     private me.moon.module.ModuleManager moduleManager;
+     private me.moon.command.CommandManager commandManager;
+     private me.moon.notification.NotificationManager notificationManager;
+     private me.moon.module.impl.visuals.hud.ComponentManager componentManager;
+     private me.moon.utils.blockdata.BlockDataUtil blockDataUtil;
+     private me.moon.utils.game.RotationUtil rotationUtil;
+     private me.moon.module.impl.visuals.hud.editscreen.notification.NotificationManagerHUD customHudNotification;
+     private me.moon.utils.thealtening.AltService altService;
+     private me.moon.gui.account.notification.NotificationManagerAlt accountManagerNotification;
+     private me.moon.gui.account.system.AccountManager accountManager;
+     private me.moon.config.ConfigManager configManager;
+     private me.moon.waypoint.WaypointManager waypointManager;
+     private me.moon.friend.FriendManager friendManager;
+     private me.moon.macro.MacroManager macroManager;
+     public java.lang.String username;
+     public java.lang.String uid;
+     public me.moon.Moon$VersionType versionType;
+     public java.lang.String version;
+     public java.net.Socket client;
+     public java.io.PrintStream output;
+     private synthetic static final me.moon.Moon[] $VALUES;
+
+     public static me.moon.Moon[] values() { //()[Lme/moon/Moon;
+         L0 {
+             getstatic me/moon/Moon.$VALUES:me.moon.Moon[]
+             invokevirtual [Lme/moon/Moon;.clone()Ljava/lang/Object;
+             checkcast me.moon.Moon[]
+             areturn
+         }
+     }
+
+     public static me.moon.Moon valueOf(java.lang.String arg0) { //(Ljava/lang/String;)Lme/moon/Moon;
+         <localVar:index=0 , name=name , desc=Ljava/lang/String;, sig=null, start=L0, end=L1>
+
+         L0 {
+             ldc Lme/moon/Moon; (org.objectweb.asm.Type)
+             aload 0
+             invokestatic java/lang/Enum.valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+             checkcast me/moon/Moon
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     private Moon(java.lang.String arg0, int arg1) { // <init> //(Ljava/lang/String;I)V
+         <sig:()V>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L4>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1 // reference to arg0
+             iload 2
+             invokespecial java/lang/Enum.<init>(Ljava/lang/String;I)V
+         }
+         L1 {
+             aload 0 // reference to self
+             new me/moon/event/manager/EventManager
+             dup
+             invokespecial me/moon/event/manager/EventManager.<init>()V
+             putfield me/moon/Moon.eventBus:me.moon.event.manager.EventManager
+         }
+         L2 {
+             aload 0 // reference to self
+             getstatic me/moon/Moon$VersionType.DEVELOPER:me.moon.Moon$VersionType
+             putfield me/moon/Moon.versionType:me.moon.Moon$VersionType
+         }
+         L3 {
+             aload 0 // reference to self
+             ldc "3.0.2" (java.lang.String)
+             putfield me/moon/Moon.version:java.lang.String
+             return
+         }
+         L4 {
+         }
+     }
+
+     public void init() { //()V
+         <localVar:index=10 , name=obj , desc=Ljava/lang/Object;, sig=null, start=L27, end=L29>
+         <localVar:index=10 , name=e , desc=Ljava/lang/IllegalAccessException;, sig=null, start=L31, end=L32>
+         <localVar:index=9 , name=field , desc=Ljava/lang/reflect/Field;, sig=null, start=L25, end=L32>
+         <localVar:index=5 , name=createdModule , desc=Lme/moon/module/Module;, sig=null, start=L23, end=L34>
+         <localVar:index=4 , name=moduleClass , desc=Ljava/lang/Class;, sig=Ljava/lang/Class<+Lme/moon/module/Module;>;, start=L22, end=L36>
+         <localVar:index=6 , name=createdCommand , desc=Lme/moon/command/Command;, sig=null, start=L49, end=L50>
+         <localVar:index=6 , name=e , desc=Ljava/lang/Exception;, sig=null, start=L52, end=L53>
+         <localVar:index=5 , name=commandClass , desc=Ljava/lang/Class;, sig=Ljava/lang/Class<+Lme/moon/command/Command;>;, start=L48, end=L53>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L59>
+         <localVar:index=1 , name=file , desc=Ljava/io/File;, sig=null, start=L8, end=L59>
+         <localVar:index=2 , name=modules , desc=Ljava/util/ArrayList;, sig=Ljava/util/ArrayList<Ljava/lang/Class<+Lme/moon/module/Module;>;>;, start=L20, end=L59>
+         <localVar:index=3 , name=commands , desc=Ljava/util/ArrayList;, sig=Ljava/util/ArrayList<Ljava/lang/Class<+Lme/moon/command/Command;>;>;, start=L46, end=L59>
+
+         TryCatch0: L25 to L29 handled by L30: java/lang/IllegalAccessException
+         TryCatch1: L22 to L34 handled by L35: java/lang/Exception
+         TryCatch2: L48 to L50 handled by L51: java/lang/Exception
+         L0 {
+             aload 0 // reference to self
+             ldc "Free Build" (java.lang.String)
+             putfield me/moon/Moon.username:java.lang.String
+         }
+         L1 {
+             getstatic java/lang/System.out:java.io.PrintStream
+             new java/lang/StringBuilder
+             dup
+             invokespecial java/lang/StringBuilder.<init>()V
+             ldc "Welcome back, " (java.lang.String)
+             invokevirtual java/lang/StringBuilder.append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+             aload 0 // reference to self
+             getfield me/moon/Moon.username:java.lang.String
+             invokevirtual java/lang/StringBuilder.append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+             invokevirtual java/lang/StringBuilder.toString()Ljava/lang/String;
+             invokevirtual java/io/PrintStream.println(Ljava/lang/String;)V
+         }
+         L2 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             aload 0 // reference to self
+             getfield me/moon/Moon.username:java.lang.String
+             putfield me/moon/Moon.username:java.lang.String
+         }
+         L3 {
+             ldc 4.5 (java.lang.Float)
+             invokestatic java/lang/Float.valueOf(F)Ljava/lang/Float;
+             putstatic net/minecraft/client/multiplayer/PlayerControllerMP.survivalBlockReach:java.lang.Float
+         }
+         L4 {
+             ldc 0.42 (java.lang.Float)
+             putstatic net/minecraft/entity/EntityLivingBase.jumpMotion:float
+         }
+         L5 {
+             ldc "Moon\n" (java.lang.String)
+             putstatic net/minecraft/client/renderer/EntityRenderer.split:java.lang.String
+         }
+         L6 {
+             new java/util/ArrayList
+             dup
+             invokespecial java/util/ArrayList.<init>()V
+             putstatic net/minecraft/client/entity/EntityPlayerSP.logsList:java.util.List
+         }
+         L7 {
+             new java/io/File
+             dup
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.mcDataDir:java.io.File
+             ldc "Moon 3.0" (java.lang.String)
+             invokespecial java/io/File.<init>(Ljava/io/File;Ljava/lang/String;)V
+             astore 1
+         }
+         L8 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/module/ModuleManager
+             dup
+             invokespecial me/moon/module/ModuleManager.<init>()V
+             invokevirtual me/moon/Moon.setModuleManager(Lme/moon/module/ModuleManager;)V
+         }
+         L9 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/command/CommandManager
+             dup
+             invokespecial me/moon/command/CommandManager.<init>()V
+             invokevirtual me/moon/Moon.setCommandManager(Lme/moon/command/CommandManager;)V
+         }
+         L10 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/notification/NotificationManager
+             dup
+             invokespecial me/moon/notification/NotificationManager.<init>()V
+             invokevirtual me/moon/Moon.setNotificationManager(Lme/moon/notification/NotificationManager;)V
+         }
+         L11 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/module/impl/visuals/hud/ComponentManager
+             dup
+             invokespecial me/moon/module/impl/visuals/hud/ComponentManager.<init>()V
+             invokevirtual me/moon/Moon.setComponentManager(Lme/moon/module/impl/visuals/hud/ComponentManager;)V
+         }
+         L12 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/utils/blockdata/BlockDataUtil
+             dup
+             invokespecial me/moon/utils/blockdata/BlockDataUtil.<init>()V
+             invokevirtual me/moon/Moon.setBlockDataUtil(Lme/moon/utils/blockdata/BlockDataUtil;)V
+         }
+         L13 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/utils/game/RotationUtil
+             dup
+             invokespecial me/moon/utils/game/RotationUtil.<init>()V
+             invokevirtual me/moon/Moon.setRotationUtil(Lme/moon/utils/game/RotationUtil;)V
+         }
+         L14 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD
+             dup
+             invokespecial me/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD.<init>()V
+             invokevirtual me/moon/Moon.setCustomHudNotification(Lme/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD;)V
+         }
+         L15 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/gui/account/notification/NotificationManagerAlt
+             dup
+             invokespecial me/moon/gui/account/notification/NotificationManagerAlt.<init>()V
+             invokevirtual me/moon/Moon.setAccountManagerNotification(Lme/moon/gui/account/notification/NotificationManagerAlt;)V
+         }
+         L16 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/utils/thealtening/AltService
+             dup
+             invokespecial me/moon/utils/thealtening/AltService.<init>()V
+             invokevirtual me/moon/Moon.setAltService(Lme/moon/utils/thealtening/AltService;)V
+         }
+         L17 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             aload 1
+             invokevirtual me/moon/Moon.setDir(Ljava/io/File;)V
+         }
+         L18 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getModuleManager()Lme/moon/module/ModuleManager;
+             new java/io/File
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             ldc "modules" (java.lang.String)
+             invokespecial java/io/File.<init>(Ljava/io/File;Ljava/lang/String;)V
+             invokevirtual me/moon/module/ModuleManager.setDir(Ljava/io/File;)V
+         }
+         L19 {
+             new java/util/ArrayList
+             dup
+             bipush 92
+             anewarray java/lang/Class
+             dup
+             iconst_0
+             ldc Lme/moon/module/impl/combat/AntiBot; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_1
+             ldc Lme/moon/module/impl/combat/AuraDev; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_2
+             ldc Lme/moon/module/impl/combat/AutoApple; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_3
+             ldc Lme/moon/module/impl/combat/BowAimbot; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_4
+             ldc Lme/moon/module/impl/combat/CopsNCrims; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_5
+             ldc Lme/moon/module/impl/combat/Criticals; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 6
+             ldc Lme/moon/module/impl/combat/KillAura; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 7
+             ldc Lme/moon/module/impl/combat/Shooter; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 8
+             ldc Lme/moon/module/impl/combat/TPAura; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 9
+             ldc Lme/moon/module/impl/combat/Velocity; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 10
+             ldc Lme/moon/module/impl/exploit/Blink; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 11
+             ldc Lme/moon/module/impl/exploit/BlinkLag; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 12
+             ldc Lme/moon/module/impl/exploit/Disabler; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 13
+             ldc Lme/moon/module/impl/exploit/Fastbow; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 14
+             ldc Lme/moon/module/impl/exploit/FastUse; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 15
+             ldc Lme/moon/module/impl/exploit/Phase; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 16
+             ldc Lme/moon/module/impl/exploit/PingSpoof; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 17
+             ldc Lme/moon/module/impl/exploit/Regen; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 18
+             ldc Lme/moon/module/impl/exploit/Speedmine; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 19
+             ldc Lme/moon/module/impl/ghost/AimAssist; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 20
+             ldc Lme/moon/module/impl/ghost/Autoclicker; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 21
+             ldc Lme/moon/module/impl/ghost/BackTracing; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 22
+             ldc Lme/moon/module/impl/ghost/Reach; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 23
+             ldc Lme/moon/module/impl/movement/FastLadder; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 24
+             ldc Lme/moon/module/impl/movement/Flight; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 25
+             ldc Lme/moon/module/impl/movement/Jesus; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 26
+             ldc Lme/moon/module/impl/movement/LongJump; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 27
+             ldc Lme/moon/module/impl/movement/NoSlowdown; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 28
+             ldc Lme/moon/module/impl/movement/NoWeb; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 29
+             ldc Lme/moon/module/impl/movement/Scaffold; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 30
+             ldc Lme/moon/module/impl/movement/Sneak; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 31
+             ldc Lme/moon/module/impl/movement/Speed; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 32
+             ldc Lme/moon/module/impl/movement/Sprint; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 33
+             ldc Lme/moon/module/impl/movement/Step; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 34
+             ldc Lme/moon/module/impl/movement/TargetStrafe; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 35
+             ldc Lme/moon/module/impl/movement/Timer; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 36
+             ldc Lme/moon/module/impl/other/Animation; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 37
+             ldc Lme/moon/module/impl/other/AutoGG; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 38
+             ldc Lme/moon/module/impl/other/AutoMatchJoin; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 39
+             ldc Lme/moon/module/impl/other/BedBreaker; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 40
+             ldc Lme/moon/module/impl/other/ChatBypass; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 41
+             ldc Lme/moon/module/impl/other/Detector; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 42
+             ldc Lme/moon/module/impl/other/LightningTracker; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 43
+             ldc Lme/moon/module/impl/other/MurderMystery; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 44
+             ldc Lme/moon/module/impl/other/NoRotate; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 45
+             ldc Lme/moon/module/impl/other/NoScoreBoard; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 46
+             ldc Lme/moon/module/impl/other/Spammer; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 47
+             ldc Lme/moon/module/impl/other/StreamerMode; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 48
+             ldc Lme/moon/module/impl/other/Teleport; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 49
+             ldc Lme/moon/module/impl/other/TimeChanger; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 50
+             ldc Lme/moon/module/impl/other/Unstuck; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 51
+             ldc Lme/moon/module/impl/other/VanishDetector; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 52
+             ldc Lme/moon/module/impl/player/AntiVoid; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 53
+             ldc Lme/moon/module/impl/player/AutoDisable; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 54
+             ldc Lme/moon/module/impl/player/AutoTool; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 55
+             ldc Lme/moon/module/impl/player/ChestStealer; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 56
+             ldc Lme/moon/module/impl/player/Freecam; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 57
+             ldc Lme/moon/module/impl/player/InvManager; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 58
+             ldc Lme/moon/module/impl/player/InvWalk; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 59
+             ldc Lme/moon/module/impl/player/MCF; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 60
+             ldc Lme/moon/module/impl/player/NoFall; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 61
+             ldc Lme/moon/module/impl/visuals/Bloom; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 62
+             ldc Lme/moon/module/impl/visuals/Blur; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 63
+             ldc Lme/moon/module/impl/visuals/BreadCrumbs; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 64
+             ldc Lme/moon/module/impl/visuals/Chams; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 65
+             ldc Lme/moon/module/impl/visuals/ChestESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 66
+             ldc Lme/moon/module/impl/visuals/ClickGui; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 67
+             ldc Lme/moon/module/impl/visuals/Crosshair; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 68
+             ldc Lme/moon/module/impl/visuals/DMGParticle; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 69
+             ldc Lme/moon/module/impl/visuals/ESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 70
+             ldc Lme/moon/module/impl/visuals/FOV; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 71
+             ldc Lme/moon/module/impl/visuals/FullBright; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 72
+             ldc Lme/moon/module/impl/visuals/Glint; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 73
+             ldc Lme/moon/module/impl/visuals/Glow; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 74
+             ldc Lme/moon/module/impl/visuals/HUD; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 75
+             ldc Lme/moon/module/impl/visuals/IRC; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 76
+             ldc Lme/moon/module/impl/visuals/ItemPhysics; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 77
+             ldc Lme/moon/module/impl/visuals/ItemSize; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 78
+             ldc Lme/moon/module/impl/visuals/MotionGraph; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 79
+             ldc Lme/moon/module/impl/visuals/Nametags; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 80
+             ldc Lme/moon/module/impl/visuals/NetGraph; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 81
+             ldc Lme/moon/module/impl/visuals/NoBobbing; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 82
+             ldc Lme/moon/module/impl/visuals/NoHurtCam; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 83
+             ldc Lme/moon/module/impl/visuals/OffscreenESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 84
+             ldc Lme/moon/module/impl/visuals/OutlineESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 85
+             ldc Lme/moon/module/impl/visuals/Packets; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 86
+             ldc Lme/moon/module/impl/visuals/PenisESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 87
+             ldc Lme/moon/module/impl/visuals/Secret; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 88
+             ldc Lme/moon/module/impl/visuals/SkeletonESP; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 89
+             ldc Lme/moon/module/impl/visuals/Tracers; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 90
+             ldc Lme/moon/module/impl/visuals/Trajectories; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 91
+             ldc Lme/moon/module/impl/visuals/Waypoints; (org.objectweb.asm.Type)
+             aastore
+             invokestatic java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;
+             invokespecial java/util/ArrayList.<init>(Ljava/util/Collection;)V
+             astore 2
+         }
+         L20 {
+             aload 2
+             invokevirtual java/util/ArrayList.iterator()Ljava/util/Iterator;
+             astore 3
+         }
+         L21 {
+             f_new (Locals[4]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator) (Stack[0]) 
+             aload 3
+             invokeinterface java/util/Iterator.hasNext()Z
+             ifeq L37
+             aload 3
+             invokeinterface java/util/Iterator.next()Ljava/lang/Object;
+             checkcast java/lang/Class
+             astore 4
+         }
+         // start TCB1
+         L22 {
+             aload 4
+             invokevirtual java/lang/Class.newInstance()Ljava/lang/Object;
+             checkcast me/moon/module/Module
+             astore 5
+         }
+         L23 {
+             aload 5
+             invokevirtual java/lang/Object.getClass()Ljava/lang/Class;
+             invokevirtual java/lang/Class.getDeclaredFields()[Ljava/lang/reflect/Field;
+             astore 6
+             aload 6
+             arraylength
+             istore 7
+             iconst_0
+             istore 8
+         }
+         L24 {
+             f_new (Locals[9]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class, me/moon/module/Module, [Ljava/lang/reflect/Field;, int, int) (Stack[0]) 
+             iload 8
+             iload 7
+             if_icmpge L33
+             aload 6
+             iload 8
+             aaload
+             astore 9
+         }
+         // start TCB0
+         L25 {
+             aload 9
+             iconst_1
+             invokevirtual java/lang/reflect/Field.setAccessible(Z)V
+         }
+         L26 {
+             aload 9
+             aload 5
+             invokevirtual java/lang/reflect/Field.get(Ljava/lang/Object;)Ljava/lang/Object;
+             astore 10
+         }
+         L27 {
+             aload 10
+             instanceof me/moon/utils/value/Value
+             ifeq L29
+         }
+         L28 {
+             aload 5
+             invokevirtual me/moon/module/Module.getValues()Ljava/util/List;
+             aload 10
+             checkcast me/moon/utils/value/Value
+             invokeinterface java/util/List.add(Ljava/lang/Object;)Z
+             pop
+         }
+         // end TCB0
+         L29 {
+             f_new (Locals[10]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class, me/moon/module/Module, [Ljava/lang/reflect/Field;, int, int, java/lang/reflect/Field) (Stack[0]) 
+             goto L32
+         }
+         // handle TCB0
+         L30 {
+             f_new (Locals[10]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class, me/moon/module/Module, [Ljava/lang/reflect/Field;, int, int, java/lang/reflect/Field) (Stack[1]: java/lang/IllegalAccessException) 
+             astore 10
+         }
+         L31 {
+             aload 10
+             invokevirtual java/lang/IllegalAccessException.printStackTrace()V
+         }
+         L32 {
+             f_new (Locals[9]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class, me/moon/module/Module, [Ljava/lang/reflect/Field;, int, int) (Stack[0]) 
+             iinc 8 1
+             goto L24
+         }
+         L33 {
+             f_new (Locals[6]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class, me/moon/module/Module) (Stack[0]) 
+             getstatic me/moon/module/ModuleManager.moduleHashMap:java.util.Map
+             aload 5
+             invokevirtual me/moon/module/Module.getLabel()Ljava/lang/String;
+             invokevirtual java/lang/String.toLowerCase()Ljava/lang/String;
+             aload 5
+             invokeinterface java/util/Map.put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+             pop
+         }
+         // end TCB1
+         L34 {
+             goto L36
+         }
+         // handle TCB1
+         L35 {
+             f_new (Locals[5]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator, java/lang/Class) (Stack[1]: java/lang/Exception) 
+             astore 5
+         }
+         L36 {
+             f_new (Locals[4]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/Iterator) (Stack[0]) 
+             goto L21
+         }
+         L37 {
+             f_new (Locals[3]: me/moon/Moon, java/io/File, java/util/ArrayList) (Stack[0]) 
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getModuleManager()Lme/moon/module/ModuleManager;
+             invokevirtual me/moon/module/ModuleManager.initializeModules()V
+         }
+         L38 {
+             getstatic me/moon/module/ModuleManager.moduleHashMap:java.util.Map
+             invokeinterface java/util/Map.values()Ljava/util/Collection;
+             invokedynamic java/lang/invoke/LambdaMetafactory.metafactory(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; : accept()Ljava/util/function/Consumer; (Ljava/lang/Object;)V me/moon/Moon.lambda$init$0(Lme/moon/module/Module;)V (6) (Lme/moon/module/Module;)V
+             invokeinterface java/util/Collection.forEach(Ljava/util/function/Consumer;)V
+         }
+         L39 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/friend/FriendManager
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             invokespecial me/moon/friend/FriendManager.<init>(Ljava/io/File;)V
+             invokevirtual me/moon/Moon.setFriendManager(Lme/moon/friend/FriendManager;)V
+         }
+         L40 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/config/ConfigManager
+             dup
+             new java/io/File
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             ldc "configs" (java.lang.String)
+             invokespecial java/io/File.<init>(Ljava/io/File;Ljava/lang/String;)V
+             invokespecial me/moon/config/ConfigManager.<init>(Ljava/io/File;)V
+             invokevirtual me/moon/Moon.setConfigManager(Lme/moon/config/ConfigManager;)V
+         }
+         L41 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getConfigManager()Lme/moon/config/ConfigManager;
+             invokevirtual me/moon/config/ConfigManager.load()V
+         }
+         L42 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/waypoint/WaypointManager
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             invokespecial me/moon/waypoint/WaypointManager.<init>(Ljava/io/File;)V
+             invokevirtual me/moon/Moon.setWaypointManager(Lme/moon/waypoint/WaypointManager;)V
+         }
+         L43 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/macro/MacroManager
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             invokespecial me/moon/macro/MacroManager.<init>(Ljava/io/File;)V
+             invokevirtual me/moon/Moon.setMacroManager(Lme/moon/macro/MacroManager;)V
+         }
+         L44 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getCommandManager()Lme/moon/command/CommandManager;
+             invokevirtual me/moon/command/CommandManager.initialize()V
+         }
+         L45 {
+             new java/util/ArrayList
+             dup
+             bipush 10
+             anewarray java/lang/Class
+             dup
+             iconst_0
+             ldc Lme/moon/command/impl/BindCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_1
+             ldc Lme/moon/command/impl/ConfigCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_2
+             ldc Lme/moon/command/impl/FriendCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_3
+             ldc Lme/moon/command/impl/HelpCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_4
+             ldc Lme/moon/command/impl/MacroCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             iconst_5
+             ldc Lme/moon/command/impl/ModulesCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 6
+             ldc Lme/moon/command/impl/TeleportCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 7
+             ldc Lme/moon/command/impl/ToggleCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 8
+             ldc Lme/moon/command/impl/VClipCommand; (org.objectweb.asm.Type)
+             aastore
+             dup
+             bipush 9
+             ldc Lme/moon/command/impl/WaypointCommand; (org.objectweb.asm.Type)
+             aastore
+             invokestatic java/util/Arrays.asList([Ljava/lang/Object;)Ljava/util/List;
+             invokespecial java/util/ArrayList.<init>(Ljava/util/Collection;)V
+             astore 3
+         }
+         L46 {
+             aload 3
+             invokevirtual java/util/ArrayList.iterator()Ljava/util/Iterator;
+             astore 4
+         }
+         L47 {
+             f_new (Locals[5]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/ArrayList, java/util/Iterator) (Stack[0]) 
+             aload 4
+             invokeinterface java/util/Iterator.hasNext()Z
+             ifeq L54
+             aload 4
+             invokeinterface java/util/Iterator.next()Ljava/lang/Object;
+             checkcast java/lang/Class
+             astore 5
+         }
+         // start TCB2
+         L48 {
+             aload 5
+             invokevirtual java/lang/Class.newInstance()Ljava/lang/Object;
+             checkcast me/moon/command/Command
+             astore 6
+         }
+         L49 {
+             getstatic me/moon/command/CommandManager.map:java.util.Map
+             aload 6
+             invokevirtual me/moon/command/Command.getLabel()Ljava/lang/String;
+             invokevirtual java/lang/String.toLowerCase()Ljava/lang/String;
+             aload 6
+             invokeinterface java/util/Map.put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+             pop
+         }
+         // end TCB2
+         L50 {
+             goto L53
+         }
+         // handle TCB2
+         L51 {
+             f_new (Locals[6]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/ArrayList, java/util/Iterator, java/lang/Class) (Stack[1]: java/lang/Exception) 
+             astore 6
+         }
+         L52 {
+             aload 6
+             invokevirtual java/lang/Exception.printStackTrace()V
+         }
+         L53 {
+             f_new (Locals[5]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/ArrayList, java/util/Iterator) (Stack[0]) 
+             goto L47
+         }
+         L54 {
+             f_new (Locals[4]: me/moon/Moon, java/io/File, java/util/ArrayList, java/util/ArrayList) (Stack[0]) 
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getEventBus()Lme/moon/event/manager/EventManager;
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getCommandManager()Lme/moon/command/CommandManager;
+             invokevirtual me/moon/event/manager/EventManager.registerListener(Ljava/lang/Object;)V
+         }
+         L55 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             new me/moon/gui/account/system/AccountManager
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             invokespecial me/moon/gui/account/system/AccountManager.<init>(Ljava/io/File;)V
+             invokevirtual me/moon/Moon.setAccountManager(Lme/moon/gui/account/system/AccountManager;)V
+         }
+         L56 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             new net/minecraft/client/gui/GuiMainMenu
+             dup
+             invokespecial net/minecraft/client/gui/GuiMainMenu.<init>()V
+             invokevirtual net/minecraft/client/Minecraft.displayGuiScreen(Lnet/minecraft/client/gui/GuiScreen;)V
+         }
+         L57 {
+             ldc "Moon\n" (java.lang.String)
+             invokestatic org/lwjgl/opengl/Display.setTitle(Ljava/lang/String;)V
+         }
+         L58 {
+             return
+         }
+         L59 {
+         }
+     }
+
+     public void endClient() { //()V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L6>
+
+         L0 {
+             getstatic java/lang/System.out:java.io.PrintStream
+             ldc "Saving Moon Stuff." (java.lang.String)
+             invokevirtual java/io/PrintStream.println(Ljava/lang/String;)V
+         }
+         L1 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.moduleManager:me.moon.module.ModuleManager
+             invokevirtual me/moon/module/ModuleManager.saveModules()V
+         }
+         L2 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.friendManager:me.moon.friend.FriendManager
+             invokevirtual me/moon/friend/FriendManager.getFriendSaving()Lme/moon/friend/FriendSaving;
+             invokevirtual me/moon/friend/FriendSaving.saveFile()V
+         }
+         L3 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.macroManager:me.moon.macro.MacroManager
+             invokevirtual me/moon/macro/MacroManager.save()V
+         }
+         L4 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.accountManager:me.moon.gui.account.system.AccountManager
+             invokevirtual me/moon/gui/account/system/AccountManager.save()V
+         }
+         L5 {
+             return
+         }
+         L6 {
+         }
+     }
+
+     public void blur() { //()V
+         <localVar:index=4 , name=currentScreen , desc=Lme/moon/gui/account/gui/GuiAltManager;, sig=null, start=L6, end=L8>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L17>
+         <localVar:index=1 , name=hud , desc=Lme/moon/module/impl/visuals/HUD;, sig=null, start=L2, end=L17>
+         <localVar:index=2 , name=esp , desc=Lme/moon/module/impl/visuals/ESP;, sig=null, start=L3, end=L17>
+         <localVar:index=3 , name=chams , desc=Lme/moon/module/impl/visuals/Chams;, sig=null, start=L4, end=L17>
+
+         L0 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.gameSettings:net.minecraft.client.settings.GameSettings
+             iconst_0
+             putfield net/minecraft/client/settings/GameSettings.ofFastRender:boolean
+         }
+         L1 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getModuleManager()Lme/moon/module/ModuleManager;
+             ldc "HUD" (java.lang.String)
+             invokevirtual me/moon/module/ModuleManager.getModule(Ljava/lang/String;)Lme/moon/module/Module;
+             checkcast me/moon/module/impl/visuals/HUD
+             astore 1
+         }
+         L2 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getModuleManager()Lme/moon/module/ModuleManager;
+             ldc "ESP" (java.lang.String)
+             invokevirtual me/moon/module/ModuleManager.getModule(Ljava/lang/String;)Lme/moon/module/Module;
+             checkcast me/moon/module/impl/visuals/ESP
+             astore 2
+         }
+         L3 {
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getModuleManager()Lme/moon/module/ModuleManager;
+             ldc "Chams" (java.lang.String)
+             invokevirtual me/moon/module/ModuleManager.getModule(Ljava/lang/String;)Lme/moon/module/Module;
+             checkcast me/moon/module/impl/visuals/Chams
+             astore 3
+         }
+         L4 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.currentScreen:net.minecraft.client.gui.GuiScreen
+             instanceof me/moon/gui/account/gui/GuiAltManager
+             ifeq L8
+         }
+         L5 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.currentScreen:net.minecraft.client.gui.GuiScreen
+             checkcast me/moon/gui/account/gui/GuiAltManager
+             astore 4
+         }
+         L6 {
+             aload 4
+             invokevirtual me/moon/gui/account/gui/GuiAltManager.blur()V
+         }
+         L7 {
+             return
+         }
+         L8 {
+             f_new (Locals[4]: me/moon/Moon, me/moon/module/impl/visuals/HUD, me/moon/module/impl/visuals/ESP, me/moon/module/impl/visuals/Chams) (Stack[0]) 
+             aload 0 // reference to self
+             getfield me/moon/Moon.uid:java.lang.String
+             ifnonnull L9
+             return
+         }
+         L9 {
+             f_new (Locals[4]: me/moon/Moon, me/moon/module/impl/visuals/HUD, me/moon/module/impl/visuals/ESP, me/moon/module/impl/visuals/Chams) (Stack[0]) 
+             aload 1
+             invokevirtual me/moon/module/impl/visuals/HUD.blur()V
+         }
+         L10 {
+             aload 2
+             invokevirtual me/moon/module/impl/visuals/ESP.blur()V
+         }
+         L11 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.notificationManager:me.moon.notification.NotificationManager
+             invokevirtual me/moon/notification/NotificationManager.blur()V
+         }
+         L12 {
+             aload 3
+             invokevirtual me/moon/module/impl/visuals/Chams.blur()V
+         }
+         L13 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.ingameGUI:net.minecraft.client.gui.GuiIngame
+             invokevirtual net/minecraft/client/gui/GuiIngame.blur()V
+         }
+         L14 {
+             invokestatic net/minecraft/client/Minecraft.getMinecraft()Lnet/minecraft/client/Minecraft;
+             getfield net/minecraft/client/Minecraft.ingameGUI:net.minecraft.client.gui.GuiIngame
+             invokevirtual net/minecraft/client/gui/GuiIngame.getChatGUI()Lnet/minecraft/client/gui/GuiNewChat;
+             invokevirtual net/minecraft/client/gui/GuiNewChat.blur()V
+         }
+         L15 {
+             invokestatic net/minecraft/client/gui/GuiMainMenu.blur()V
+         }
+         L16 {
+             return
+         }
+         L17 {
+         }
+     }
+
+     public void switchToMojang() { //()V
+         <localVar:index=1 , name=e , desc=Ljava/lang/ReflectiveOperationException;, sig=null, start=L3, end=L4>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L5>
+
+         TryCatch0: L0 to L1 handled by L2: java/lang/NoSuchFieldException
+         TryCatch1: L0 to L1 handled by L2: java/lang/IllegalAccessException
+         // start TCB0, start TCB1
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.altService:me.moon.utils.thealtening.AltService
+             getstatic me/moon/utils/thealtening/AltService$EnumAltService.MOJANG:me.moon.utils.thealtening.AltService$EnumAltService
+             invokevirtual me/moon/utils/thealtening/AltService.switchService(Lme/moon/utils/thealtening/AltService$EnumAltService;)V
+         }
+         // end TCB0, end TCB1
+         L1 {
+             goto L4
+         }
+         // handle TCB0, handle TCB1
+         L2 {
+             f_new (Locals[1]: me/moon/Moon) (Stack[1]: java/lang/ReflectiveOperationException) 
+             astore 1
+         }
+         L3 {
+             getstatic java/lang/System.out:java.io.PrintStream
+             ldc "Couldnt switch to mojang altservice" (java.lang.String)
+             invokevirtual java/io/PrintStream.println(Ljava/lang/String;)V
+         }
+         L4 {
+             f_new (Locals[1]: me/moon/Moon) (Stack[0]) 
+             return
+         }
+         L5 {
+         }
+     }
+
+     public void switchToTheAltening() { //()V
+         <localVar:index=1 , name=e , desc=Ljava/lang/ReflectiveOperationException;, sig=null, start=L3, end=L4>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L5>
+
+         TryCatch0: L0 to L1 handled by L2: java/lang/NoSuchFieldException
+         TryCatch1: L0 to L1 handled by L2: java/lang/IllegalAccessException
+         // start TCB0, start TCB1
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.altService:me.moon.utils.thealtening.AltService
+             getstatic me/moon/utils/thealtening/AltService$EnumAltService.THEALTENING:me.moon.utils.thealtening.AltService$EnumAltService
+             invokevirtual me/moon/utils/thealtening/AltService.switchService(Lme/moon/utils/thealtening/AltService$EnumAltService;)V
+         }
+         // end TCB0, end TCB1
+         L1 {
+             goto L4
+         }
+         // handle TCB0, handle TCB1
+         L2 {
+             f_new (Locals[1]: me/moon/Moon) (Stack[1]: java/lang/ReflectiveOperationException) 
+             astore 1
+         }
+         L3 {
+             getstatic java/lang/System.out:java.io.PrintStream
+             ldc "Couldnt switch to altening altservice" (java.lang.String)
+             invokevirtual java/io/PrintStream.println(Ljava/lang/String;)V
+         }
+         L4 {
+             f_new (Locals[1]: me/moon/Moon) (Stack[0]) 
+             return
+         }
+         L5 {
+         }
+     }
+
+     public me.moon.Moon$VersionType getVersionType() { //()Lme/moon/Moon$VersionType;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.versionType:me.moon.Moon$VersionType
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public java.lang.String getVersion() { //()Ljava/lang/String;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.version:java.lang.String
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public java.io.File getDir() { //()Ljava/io/File;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.dir:java.io.File
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.event.manager.EventManager getEventBus() { //()Lme/moon/event/manager/EventManager;
+         <sig:()Lme/moon/event/manager/EventManager<Lme/moon/event/Event;>;>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.eventBus:me.moon.event.manager.EventManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.macro.MacroManager getMacroManager() { //()Lme/moon/macro/MacroManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.macroManager:me.moon.macro.MacroManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.module.ModuleManager getModuleManager() { //()Lme/moon/module/ModuleManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.moduleManager:me.moon.module.ModuleManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.command.CommandManager getCommandManager() { //()Lme/moon/command/CommandManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.commandManager:me.moon.command.CommandManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.friend.FriendManager getFriendManager() { //()Lme/moon/friend/FriendManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.friendManager:me.moon.friend.FriendManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.notification.NotificationManager getNotificationManager() { //()Lme/moon/notification/NotificationManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.notificationManager:me.moon.notification.NotificationManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.waypoint.WaypointManager getWaypointManager() { //()Lme/moon/waypoint/WaypointManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.waypointManager:me.moon.waypoint.WaypointManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.config.ConfigManager getConfigManager() { //()Lme/moon/config/ConfigManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.configManager:me.moon.config.ConfigManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.gui.account.system.AccountManager getAccountManager() { //()Lme/moon/gui/account/system/AccountManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.accountManager:me.moon.gui.account.system.AccountManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.module.impl.visuals.hud.ComponentManager getComponentManager() { //()Lme/moon/module/impl/visuals/hud/ComponentManager;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.componentManager:me.moon.module.impl.visuals.hud.ComponentManager
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.module.impl.visuals.hud.editscreen.notification.NotificationManagerHUD getCustomHudNotification() { //()Lme/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.customHudNotification:me.moon.module.impl.visuals.hud.editscreen.notification.NotificationManagerHUD
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.gui.account.notification.NotificationManagerAlt getAccountManagerNotification() { //()Lme/moon/gui/account/notification/NotificationManagerAlt;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.accountManagerNotification:me.moon.gui.account.notification.NotificationManagerAlt
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.utils.blockdata.BlockDataUtil getBlockData() { //()Lme/moon/utils/blockdata/BlockDataUtil;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.blockDataUtil:me.moon.utils.blockdata.BlockDataUtil
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public me.moon.utils.game.RotationUtil getRotationUtil() { //()Lme/moon/utils/game/RotationUtil;
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             getfield me/moon/Moon.rotationUtil:me.moon.utils.game.RotationUtil
+             areturn
+         }
+         L1 {
+         }
+     }
+
+     public void setDir(java.io.File arg0) { //(Ljava/io/File;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=dir , desc=Ljava/io/File;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.dir:java.io.File
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setFriendManager(me.moon.friend.FriendManager arg0) { //(Lme/moon/friend/FriendManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=friendManager , desc=Lme/moon/friend/FriendManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.friendManager:me.moon.friend.FriendManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setConfigManager(me.moon.config.ConfigManager arg0) { //(Lme/moon/config/ConfigManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=configManager , desc=Lme/moon/config/ConfigManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.configManager:me.moon.config.ConfigManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setWaypointManager(me.moon.waypoint.WaypointManager arg0) { //(Lme/moon/waypoint/WaypointManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=waypointManager , desc=Lme/moon/waypoint/WaypointManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.waypointManager:me.moon.waypoint.WaypointManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setMacroManager(me.moon.macro.MacroManager arg0) { //(Lme/moon/macro/MacroManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=macroManager , desc=Lme/moon/macro/MacroManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.macroManager:me.moon.macro.MacroManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setAccountManager(me.moon.gui.account.system.AccountManager arg0) { //(Lme/moon/gui/account/system/AccountManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=accountManager , desc=Lme/moon/gui/account/system/AccountManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.accountManager:me.moon.gui.account.system.AccountManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setModuleManager(me.moon.module.ModuleManager arg0) { //(Lme/moon/module/ModuleManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=moduleManager , desc=Lme/moon/module/ModuleManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.moduleManager:me.moon.module.ModuleManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setBlockDataUtil(me.moon.utils.blockdata.BlockDataUtil arg0) { //(Lme/moon/utils/blockdata/BlockDataUtil;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=blockDataUtil , desc=Lme/moon/utils/blockdata/BlockDataUtil;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.blockDataUtil:me.moon.utils.blockdata.BlockDataUtil
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setAltService(me.moon.utils.thealtening.AltService arg0) { //(Lme/moon/utils/thealtening/AltService;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=altService , desc=Lme/moon/utils/thealtening/AltService;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.altService:me.moon.utils.thealtening.AltService
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setAccountManagerNotification(me.moon.gui.account.notification.NotificationManagerAlt arg0) { //(Lme/moon/gui/account/notification/NotificationManagerAlt;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=accountManagerNotification , desc=Lme/moon/gui/account/notification/NotificationManagerAlt;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.accountManagerNotification:me.moon.gui.account.notification.NotificationManagerAlt
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setComponentManager(me.moon.module.impl.visuals.hud.ComponentManager arg0) { //(Lme/moon/module/impl/visuals/hud/ComponentManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=componentManager , desc=Lme/moon/module/impl/visuals/hud/ComponentManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.componentManager:me.moon.module.impl.visuals.hud.ComponentManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setCommandManager(me.moon.command.CommandManager arg0) { //(Lme/moon/command/CommandManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=commandManager , desc=Lme/moon/command/CommandManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.commandManager:me.moon.command.CommandManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setCustomHudNotification(me.moon.module.impl.visuals.hud.editscreen.notification.NotificationManagerHUD arg0) { //(Lme/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=customHudNotification , desc=Lme/moon/module/impl/visuals/hud/editscreen/notification/NotificationManagerHUD;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.customHudNotification:me.moon.module.impl.visuals.hud.editscreen.notification.NotificationManagerHUD
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setEventBus(me.moon.event.manager.EventManager arg0) { //(Lme/moon/event/manager/EventManager;)V
+         <sig:(Lme/moon/event/manager/EventManager<Lme/moon/event/Event;>;)V>
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=eventBus , desc=Lme/moon/event/manager/EventManager;, sig=Lme/moon/event/manager/EventManager<Lme/moon/event/Event;>;, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.eventBus:me.moon.event.manager.EventManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setNotificationManager(me.moon.notification.NotificationManager arg0) { //(Lme/moon/notification/NotificationManager;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=notificationManager , desc=Lme/moon/notification/NotificationManager;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.notificationManager:me.moon.notification.NotificationManager
+             return
+         }
+         L1 {
+         }
+     }
+
+     public void setRotationUtil(me.moon.utils.game.RotationUtil arg0) { //(Lme/moon/utils/game/RotationUtil;)V
+         <localVar:index=0 , name=this , desc=Lme/moon/Moon;, sig=null, start=L0, end=L1>
+         <localVar:index=1 , name=rotationUtil , desc=Lme/moon/utils/game/RotationUtil;, sig=null, start=L0, end=L1>
+
+         L0 {
+             aload 0 // reference to self
+             aload 1
+             putfield me/moon/Moon.rotationUtil:me.moon.utils.game.RotationUtil
+             return
+         }
+         L1 {
+         }
+     }
+
+     private static synthetic void lambda$init$0(me.moon.module.Module arg0) { //(Lme/moon/module/Module;)V
+         <localVar:index=4 , name=node , desc=Lcom/google/gson/JsonElement;, sig=null, start=L6, end=L14>
+         <localVar:index=2 , name=reader , desc=Ljava/io/Reader;, sig=null, start=L4, end=L27>
+         <localVar:index=0 , name=module , desc=Lme/moon/module/Module;, sig=null, start=L0, end=L30>
+         <localVar:index=1 , name=moduleFile , desc=Ljava/io/File;, sig=null, start=L1, end=L30>
+
+         TryCatch0: L8 to L9 handled by L10: java/lang/Throwable
+         TryCatch1: L15 to L16 handled by L17: java/lang/Throwable
+         TryCatch2: L5 to L7 handled by L19: java/lang/Throwable
+         TryCatch3: L13 to L14 handled by L19: java/lang/Throwable
+         TryCatch4: L5 to L7 handled by L20: Type is null.
+         TryCatch5: L13 to L14 handled by L20: Type is null.
+         TryCatch6: L22 to L23 handled by L24: java/lang/Throwable
+         TryCatch7: L19 to L21 handled by L20: Type is null.
+         TryCatch8: L3 to L12 handled by L28: java/io/IOException
+         TryCatch9: L13 to L27 handled by L28: java/io/IOException
+         L0 {
+             new java/io/File
+             dup
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             invokevirtual me/moon/Moon.getDir()Ljava/io/File;
+             new java/lang/StringBuilder
+             dup
+             invokespecial java/lang/StringBuilder.<init>()V
+             aload 0
+             invokevirtual me/moon/module/Module.getLabel()Ljava/lang/String;
+             invokevirtual java/lang/StringBuilder.append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+             ldc ".json" (java.lang.String)
+             invokevirtual java/lang/StringBuilder.append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+             invokevirtual java/lang/StringBuilder.toString()Ljava/lang/String;
+             invokespecial java/io/File.<init>(Ljava/io/File;Ljava/lang/String;)V
+             astore 1
+         }
+         L1 {
+             aload 1
+             invokevirtual java/io/File.exists()Z
+             ifeq L2
+             getstatic net/minecraft/client/gui/Gui.protectionIsPassed:boolean
+             ifne L3
+         }
+         L2 {
+             f_new (Locals[2]: me/moon/module/Module, java/io/File) (Stack[0]) 
+             return
+         }
+         // start TCB8
+         L3 {
+             f_new (Locals[2]: me/moon/module/Module, java/io/File) (Stack[0]) 
+             new java/io/FileReader
+             dup
+             aload 1
+             invokespecial java/io/FileReader.<init>(Ljava/io/File;)V
+             astore 2
+         }
+         L4 {
+             aconst_null
+             astore 3
+         }
+         // start TCB2, start TCB4
+         L5 {
+             new com/google/gson/JsonParser
+             dup
+             invokespecial com/google/gson/JsonParser.<init>()V
+             aload 2
+             invokevirtual com/google/gson/JsonParser.parse(Ljava/io/Reader;)Lcom/google/gson/JsonElement;
+             astore 4
+         }
+         L6 {
+             aload 4
+             invokevirtual com/google/gson/JsonElement.isJsonObject()Z
+             ifne L13
+         }
+         // end TCB2, end TCB4
+         L7 {
+             aload 2
+             ifnull L12
+             aload 3
+             ifnull L11
+         }
+         // start TCB0
+         L8 {
+             aload 2
+             invokevirtual java/io/Reader.close()V
+         }
+         // end TCB0
+         L9 {
+             goto L12
+         }
+         // handle TCB0
+         L10 {
+             f_new (Locals[5]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, com/google/gson/JsonElement) (Stack[1]: java/lang/Throwable) 
+             astore 5
+             aload 3
+             aload 5
+             invokevirtual java/lang/Throwable.addSuppressed(Ljava/lang/Throwable;)V
+             goto L12
+         }
+         L11 {
+             f_new (Locals[5]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, com/google/gson/JsonElement) (Stack[0]) 
+             aload 2
+             invokevirtual java/io/Reader.close()V
+         }
+         // end TCB8
+         L12 {
+             f_new (Locals[5]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, com/google/gson/JsonElement) (Stack[0]) 
+             return
+         }
+         // start TCB3, start TCB5, start TCB9
+         L13 {
+             f_new (Locals[5]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, com/google/gson/JsonElement) (Stack[0]) 
+             aload 0
+             aload 4
+             invokevirtual com/google/gson/JsonElement.getAsJsonObject()Lcom/google/gson/JsonObject;
+             iconst_1
+             invokevirtual me/moon/module/Module.load(Lcom/google/gson/JsonObject;Z)V
+         }
+         // end TCB3, end TCB5
+         L14 {
+             aload 2
+             ifnull L27
+             aload 3
+             ifnull L18
+         }
+         // start TCB1
+         L15 {
+             aload 2
+             invokevirtual java/io/Reader.close()V
+         }
+         // end TCB1
+         L16 {
+             goto L27
+         }
+         // handle TCB1
+         L17 {
+             f_new (Locals[4]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable) (Stack[1]: java/lang/Throwable) 
+             astore 4
+             aload 3
+             aload 4
+             invokevirtual java/lang/Throwable.addSuppressed(Ljava/lang/Throwable;)V
+             goto L27
+         }
+         L18 {
+             f_new (Locals[4]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable) (Stack[0]) 
+             aload 2
+             invokevirtual java/io/Reader.close()V
+             goto L27
+         }
+         // start TCB7
+         // handle TCB2, handle TCB3
+         L19 {
+             f_new (Locals[4]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable) (Stack[1]: java/lang/Throwable) 
+             astore 4
+             aload 4
+             astore 3
+             aload 4
+             athrow
+         }
+         // handle TCB4, handle TCB5, handle TCB7
+         L20 {
+             f_new (Locals[4]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable) (Stack[1]: java/lang/Throwable) 
+             astore 6
+         }
+         // end TCB7
+         L21 {
+             aload 2
+             ifnull L26
+             aload 3
+             ifnull L25
+         }
+         // start TCB6
+         L22 {
+             aload 2
+             invokevirtual java/io/Reader.close()V
+         }
+         // end TCB6
+         L23 {
+             goto L26
+         }
+         // handle TCB6
+         L24 {
+             f_new (Locals[7]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, top, top, java/lang/Throwable) (Stack[1]: java/lang/Throwable) 
+             astore 7
+             aload 3
+             aload 7
+             invokevirtual java/lang/Throwable.addSuppressed(Ljava/lang/Throwable;)V
+             goto L26
+         }
+         L25 {
+             f_new (Locals[7]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, top, top, java/lang/Throwable) (Stack[0]) 
+             aload 2
+             invokevirtual java/io/Reader.close()V
+         }
+         L26 {
+             f_new (Locals[7]: me/moon/module/Module, java/io/File, java/io/Reader, java/lang/Throwable, top, top, java/lang/Throwable) (Stack[0]) 
+             aload 6
+             athrow
+         }
+         // end TCB9
+         L27 {
+             f_new (Locals[2]: me/moon/module/Module, java/io/File) (Stack[0]) 
+             goto L29
+         }
+         // handle TCB8, handle TCB9
+         L28 {
+             f_new (Locals[2]: me/moon/module/Module, java/io/File) (Stack[1]: java/io/IOException) 
+             astore 2
+         }
+         L29 {
+             f_new (Locals[2]: me/moon/module/Module, java/io/File) (Stack[0]) 
+             return
+         }
+         L30 {
+         }
+     }
+
+     static  { // <clinit> //()V
+         L0 {
+             new me/moon/Moon
+             dup
+             ldc "INSTANCE" (java.lang.String)
+             iconst_0
+             invokespecial me/moon/Moon.<init>(Ljava/lang/String;I)V
+             putstatic me/moon/Moon.INSTANCE:me.moon.Moon
+         }
+         L1 {
+             iconst_1
+             anewarray me/moon/Moon
+             dup
+             iconst_0
+             getstatic me/moon/Moon.INSTANCE:me.moon.Moon
+             aastore
+             putstatic me/moon/Moon.$VALUES:me.moon.Moon[]
+             return
+         }
+     }
+
+
+     public final enum me/moon/Moon$VersionType extends java/lang/Enum {
+          <ClassVersion=52>
+          <SourceFile=Moon.java>
+          <Sig=Ljava/lang/Enum<Lme/moon/Moon$VersionType;>;>
+          public static final me.moon.Moon$VersionType RELEASE;
+          public static final me.moon.Moon$VersionType BETA;
+          public static final me.moon.Moon$VersionType DEVELOPER;
+          java.lang.String display;
+          private synthetic static final me.moon.Moon$VersionType[] $VALUES;
+     
+          public static me.moon.Moon$VersionType[] values() { //()[Lme/moon/Moon$VersionType;
+              L0 {
+                  getstatic me/moon/Moon$VersionType.$VALUES:me.moon.Moon$VersionType[]
+                  invokevirtual [Lme/moon/Moon$VersionType;.clone()Ljava/lang/Object;
+                  checkcast me.moon.Moon$VersionType[]
+                  areturn
+              }
+          }
+     
+          public static me.moon.Moon$VersionType valueOf(java.lang.String arg0) { //(Ljava/lang/String;)Lme/moon/Moon$VersionType;
+              <localVar:index=0 , name=name , desc=Ljava/lang/String;, sig=null, start=L0, end=L1>
+     
+              L0 {
+                  ldc Lme/moon/Moon$VersionType; (org.objectweb.asm.Type)
+                  aload 0
+                  invokestatic java/lang/Enum.valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+                  checkcast me/moon/Moon$VersionType
+                  areturn
+              }
+              L1 {
+              }
+          }
+     
+          private Moon$VersionType(java.lang.String arg0, int arg1, java.lang.String arg2) { // <init> //(Ljava/lang/String;ILjava/lang/String;)V
+              <sig:(Ljava/lang/String;)V>
+              <localVar:index=0 , name=this , desc=Lme/moon/Moon$VersionType;, sig=null, start=L0, end=L3>
+              <localVar:index=3 , name=display , desc=Ljava/lang/String;, sig=null, start=L0, end=L3>
+     
+              L0 {
+                  aload 0 // reference to self
+                  aload 1 // reference to arg0
+                  iload 2 // reference to arg1
+                  invokespecial java/lang/Enum.<init>(Ljava/lang/String;I)V
+              }
+              L1 {
+                  aload 0 // reference to self
+                  aload 3
+                  putfield me/moon/Moon$VersionType.display:java.lang.String
+              }
+              L2 {
+                  return
+              }
+              L3 {
+              }
+          }
+     
+          public java.lang.String getDisplay() { //()Ljava/lang/String;
+              <localVar:index=0 , name=this , desc=Lme/moon/Moon$VersionType;, sig=null, start=L0, end=L1>
+     
+              L0 {
+                  aload 0 // reference to self
+                  getfield me/moon/Moon$VersionType.display:java.lang.String
+                  areturn
+              }
+              L1 {
+              }
+          }
+     
+          static  { // <clinit> //()V
+              L0 {
+                  new me/moon/Moon$VersionType
+                  dup
+                  ldc "RELEASE" (java.lang.String)
+                  iconst_0
+                  ldc "Release" (java.lang.String)
+                  invokespecial me/moon/Moon$VersionType.<init>(Ljava/lang/String;ILjava/lang/String;)V
+                  putstatic me/moon/Moon$VersionType.RELEASE:me.moon.Moon$VersionType
+                  new me/moon/Moon$VersionType
+                  dup
+                  ldc "BETA" (java.lang.String)
+                  iconst_1
+                  ldc "Beta" (java.lang.String)
+                  invokespecial me/moon/Moon$VersionType.<init>(Ljava/lang/String;ILjava/lang/String;)V
+                  putstatic me/moon/Moon$VersionType.BETA:me.moon.Moon$VersionType
+                  new me/moon/Moon$VersionType
+                  dup
+                  ldc "DEVELOPER" (java.lang.String)
+                  iconst_2
+                  ldc "Development" (java.lang.String)
+                  invokespecial me/moon/Moon$VersionType.<init>(Ljava/lang/String;ILjava/lang/String;)V
+                  putstatic me/moon/Moon$VersionType.DEVELOPER:me.moon.Moon$VersionType
+              }
+              L1 {
+                  iconst_3
+                  anewarray me/moon/Moon$VersionType
+                  dup
+                  iconst_0
+                  getstatic me/moon/Moon$VersionType.RELEASE:me.moon.Moon$VersionType
+                  aastore
+                  dup
+                  iconst_1
+                  getstatic me/moon/Moon$VersionType.BETA:me.moon.Moon$VersionType
+                  aastore
+                  dup
+                  iconst_2
+                  getstatic me/moon/Moon$VersionType.DEVELOPER:me.moon.Moon$VersionType
+                  aastore
+                  putstatic me/moon/Moon$VersionType.$VALUES:me.moon.Moon$VersionType[]
+                  return
+              }
+          }
+     }
+
+
+     public final enum me/moon/utils/thealtening/AltService$EnumAltService extends java/lang/Enum {
+          <ClassVersion=52>
+          <SourceFile=AltService.java>
+          <Sig=Ljava/lang/Enum<Lme/moon/utils/thealtening/AltService$EnumAltService;>;>
+          public static final me.moon.utils.thealtening.AltService$EnumAltService MOJANG;
+          public static final me.moon.utils.thealtening.AltService$EnumAltService THEALTENING;
+          java.lang.String hostname;
+          private synthetic static final me.moon.utils.thealtening.AltService$EnumAltService[] $VALUES;
+     
+          public static me.moon.utils.thealtening.AltService$EnumAltService[] values() { //()[Lme/moon/utils/thealtening/AltService$EnumAltService;
+              L0 {
+                  getstatic me/moon/utils/thealtening/AltService$EnumAltService.$VALUES:me.moon.utils.thealtening.AltService$EnumAltService[]
+                  invokevirtual [Lme/moon/utils/thealtening/AltService$EnumAltService;.clone()Ljava/lang/Object;
+                  checkcast me.moon.utils.thealtening.AltService$EnumAltService[]
+                  areturn
+              }
+          }
+     
+          public static me.moon.utils.thealtening.AltService$EnumAltService valueOf(java.lang.String arg0) { //(Ljava/lang/String;)Lme/moon/utils/thealtening/AltService$EnumAltService;
+              <localVar:index=0 , name=name , desc=Ljava/lang/String;, sig=null, start=L0, end=L1>
+     
+              L0 {
+                  ldc Lme/moon/utils/thealtening/AltService$EnumAltService; (org.objectweb.asm.Type)
+                  aload 0
+                  invokestatic java/lang/Enum.valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+                  checkcast me/moon/utils/thealtening/AltService$EnumAltService
+                  areturn
+              }
+              L1 {
+              }
+          }
+     
+          private AltService$EnumAltService(java.lang.String arg0, int arg1, java.lang.String arg2) { // <init> //(Ljava/lang/String;ILjava/lang/String;)V
+              <sig:(Ljava/lang/String;)V>
+              <localVar:index=0 , name=this , desc=Lme/moon/utils/thealtening/AltService$EnumAltService;, sig=null, start=L0, end=L3>
+              <localVar:index=3 , name=hostname , desc=Ljava/lang/String;, sig=null, start=L0, end=L3>
+     
+              L0 {
+                  aload 0 // reference to self
+                  aload 1 // reference to arg0
+                  iload 2 // reference to arg1
+                  invokespecial java/lang/Enum.<init>(Ljava/lang/String;I)V
+              }
+              L1 {
+                  aload 0 // reference to self
+                  aload 3
+                  putfield me/moon/utils/thealtening/AltService$EnumAltService.hostname:java.lang.String
+              }
+              L2 {
+                  return
+              }
+              L3 {
+              }
+          }
+     
+          static  { // <clinit> //()V
+              L0 {
+                  new me/moon/utils/thealtening/AltService$EnumAltService
+                  dup
+                  ldc "MOJANG" (java.lang.String)
+                  iconst_0
+                  ldc "mojang" (java.lang.String)
+                  invokespecial me/moon/utils/thealtening/AltService$EnumAltService.<init>(Ljava/lang/String;ILjava/lang/String;)V
+                  putstatic me/moon/utils/thealtening/AltService$EnumAltService.MOJANG:me.moon.utils.thealtening.AltService$EnumAltService
+                  new me/moon/utils/thealtening/AltService$EnumAltService
+                  dup
+                  ldc "THEALTENING" (java.lang.String)
+                  iconst_1
+                  ldc "thealtening" (java.lang.String)
+                  invokespecial me/moon/utils/thealtening/AltService$EnumAltService.<init>(Ljava/lang/String;ILjava/lang/String;)V
+                  putstatic me/moon/utils/thealtening/AltService$EnumAltService.THEALTENING:me.moon.utils.thealtening.AltService$EnumAltService
+              }
+              L1 {
+                  iconst_2
+                  anewarray me/moon/utils/thealtening/AltService$EnumAltService
+                  dup
+                  iconst_0
+                  getstatic me/moon/utils/thealtening/AltService$EnumAltService.MOJANG:me.moon.utils.thealtening.AltService$EnumAltService
+                  aastore
+                  dup
+                  iconst_1
+                  getstatic me/moon/utils/thealtening/AltService$EnumAltService.THEALTENING:me.moon.utils.thealtening.AltService$EnumAltService
+                  aastore
+                  putstatic me/moon/utils/thealtening/AltService$EnumAltService.$VALUES:me.moon.utils.thealtening.AltService$EnumAltService[]
+                  return
+              }
+          }
+     }
+// The following inner classes couldn't be decompiled: java/lang/invoke/MethodHandles$Lookup 
+}
